@@ -18,7 +18,6 @@ docker:
 	@tput bold; echo "Building a docker image..."; tput sgr0; \
 	docker compose build mcp
 
-
 .PHONY: build
 docker:
 	@tput bold; echo "Building a docker image..."; tput sgr0; \
