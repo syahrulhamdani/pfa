@@ -12,14 +12,13 @@ Personal Finance Assistant - An agent for managing personal finances.
 
 It uses Python 3.12.x via poetry. For development, make sure you have the following:
 
-* [Poetry](https://github.com/python-poetry/poetry)
+* [uv](https://github.com/python-poetry/poetry)
 * [Pyenv](https://github.com/pyenv/pyenv)
-* [Podman](https://github.com/containers/podman)
 
 ## Directory Structure
 
 ```
-├── Makefile           <- Makefile with convenience commands like `make podman` or `make run`
+├── Makefile           <- Makefile with convenience commands like `make docker` or `make run`
 ├── README.md          <- The top-level README for developers using this project.
 ├── pyproject.toml     <- Project configuration file with production and dev packages metadata
 |                         (such as pylint / pytest).
