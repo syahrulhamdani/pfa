@@ -3,7 +3,7 @@ name: pfa-agent
 services:
   mcp:
     build:
-      dockerfile: Containerfile
+      dockerfile: Dockerfile
     image: syhamdani/pfa-agent
     ports:
       - 7001:7001

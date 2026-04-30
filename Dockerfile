@@ -1,5 +1,7 @@
 FROM python:3.12.8-slim
 
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
+
 ARG DEBIAN_FRONTEND=noninteractive \
 		MCP_PORT=7001
 
@@ -14,9 +16,7 @@ RUN apt-get update \
 	&& apt-get upgrade -y \
 	&& apt-get install -y --no-install-recommends \
 		apt-utils make kmod libpq-dev gcc ca-certificates libffi-dev \
-	&& rm -rf /var/lib/apt/lists/* \
-	&& pip install -U --no-cache-dir pip \
-	&& pip install --no-cache-dir poetry
+	&& rm -rf /var/lib/apt/lists/*
 
 RUN groupadd -r agent && useradd -rm -u 7723 -g agent agent
 
@@ -24,9 +24,9 @@ USER agent
 
 WORKDIR /code
 
-COPY --chown=agent:agent ./pyproject.toml ./poetry.lock /code/
+COPY --chown=agent:agent ./pyproject.toml ./uv.lock /code/
 
-RUN poetry sync --no-root --only main && rm -rf $POETRY_CACHE_DIR
+RUN uv sync --no-dev
 
 ENV PATH="/code/.venv/bin:$PATH"
 
